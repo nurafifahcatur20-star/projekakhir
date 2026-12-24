@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nur Bengkel - Servis Motor &amp; Mobil</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+        :root {
+            --navy: #16263a;
+            --navy-deep: #111d2c;
+            --tembaga: #a9481b;
+            --tembaga-muda: #ffae73;
+            --krem: #f6f1e9;
+            --garis: #e4dacf;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: var(--navy);
+            background: #fffdf9;
+        }
+
+        .navbar {
+            background: var(--navy-deep);
+            min-height: 68px;
+        }
+
+        .navbar-brand {
+            letter-spacing: -.5px;
+        }
+
+        .nav-link {
+            font-size: .92rem;
+        }
+
+        .navbar .nav-link.active, .navbar .nav-link:hover {
+            color: var(--tembaga-muda);
+        }
+
+        .hero {
+            min-height: 100vh;
+            padding: 135px 0 85px;
+            color: white;
+            background: linear-gradient(90deg,rgba(13,25,42,.95),rgba(13,25,42,.68) 47%,rgba(15,29,48,.15)),url('img/workshop.svg') center/cover no-repeat;
+        }
+
+        .hero h1 {
+            line-height: 1.12;
+            letter-spacing: 0;
+        }
+
+        .hero .lead {
+            max-width: 560px;
+            font-size: 1.08rem;
+            color: #e7edf5;
+        }
+
+        h1, h2, h4, h5, h6 {
+            line-height: 1.3;
+        }
+
+        .section-space {
+            padding: 88px 0;
+        }
+
+        .text-bengkel {
+            color: var(--tembaga)!important;
+        }
+
+        .bg-light {
+            background: var(--krem)!important;
+        }
+
+        .btn-bengkel {
+            --bs-btn-color: #fff;
+            --bs-btn-bg: #a9481b;
+            --bs-btn-border-color: #a9481b;
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-bg: #853510;
+            --bs-btn-hover-border-color: #853510;
+            --bs-btn-active-color: #fff;
+            --bs-btn-active-bg: #71300f;
+            --bs-btn-active-border-color: #71300f;
+            --bs-btn-focus-shadow-rgb: 169,72,27;
+            --bs-btn-disabled-color: #fff;
+            --bs-btn-disabled-bg: #a9481b;
+            --bs-btn-disabled-border-color: #a9481b;
+        }
+
+        .navbar .btn-bengkel, .hero .btn-bengkel {
+            --bs-btn-color: #192637;
+            --bs-btn-bg: #ffae73;
+            --bs-btn-border-color: #ffae73;
+            --bs-btn-hover-color: #192637;
+            --bs-btn-hover-bg: #ffc294;
+            --bs-btn-hover-border-color: #ffc294;
+            --bs-btn-active-color: #192637;
+            --bs-btn-active-bg: #f69a59;
+            --bs-btn-active-border-color: #f69a59;
+        }
+
+        .btn-outline-bengkel {
+            --bs-btn-color: #a9481b;
+            --bs-btn-border-color: #a9481b;
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-bg: #a9481b;
+            --bs-btn-hover-border-color: #a9481b;
+            --bs-btn-active-color: #fff;
+            --bs-btn-active-bg: #853510;
+            --bs-btn-active-border-color: #853510;
+            --bs-btn-focus-shadow-rgb: 169,72,27;
+            --bs-btn-disabled-color: #a9481b;
+            --bs-btn-disabled-bg: transparent;
+            --bs-btn-disabled-border-color: #a9481b;
+        }
+
+        .btn-secondary {
+            --bs-btn-bg: #43536a;
+            --bs-btn-border-color: #43536a;
+            --bs-btn-hover-bg: #304057;
+            --bs-btn-hover-border-color: #304057;
+        }
+
+        .about-img {
+            height: 370px;
+            object-fit: cover;
+        }
+
+        .info-box {
+            background: #f5e8da;
+            padding: 15px;
+            border-radius: 8px;
+            height: 100%;
+        }
+
+        .info-box small {
+            color: #60554b;
+        }
+
+        .service-card {
+            border: 1px solid var(--garis);
+            overflow: hidden;
+            border-radius: 9px;
+            box-shadow: 0 3px 12px #16263a0d;
+        }
+
+        .service-card .card-img-top {
+            height: 215px;
+            object-fit: cover;
+        }
+
+        .service-card .card-body {
+            padding: 19px;
+        }
+
+        .service-card .card-text {
+            font-size: .91rem;
+            color: #5c6570;
+        }
+
+        .badge-jasa {
+            background: #e4eaf2;
+            color: #263d59;
+        }
+
+        .badge-suku {
+            background: #f5e4d1;
+            color: #884019;
+        }
+
+        .gallery-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .montir-section {
+            background: #fffdf9;
+        }
+
+        .montir-card {
+            background: #fff;
+            border: 1px solid var(--garis);
+            border-radius: 14px;
+            padding: 26px;
+            box-shadow: 0 6px 18px #16263a12;
+        }
+
+        .montir-list li {
+            padding: 6px 0;
+            border-bottom: 1px dashed #eadfce;
+        }
+
+        .montir-list li:last-child {
+            border-bottom: none;
+        }
+
+        .booking-card {
+            max-width: 760px;
+            border: 1px solid var(--garis);
+        }
+
+        .form-label {
+            font-size: .9rem;
+            font-weight: 500;
+        }
+
+        .form-control,.form-select {
+            min-height: 43px;
+        }
+
+        .form-control:focus,.form-select:focus {
+            border-color: #b85e32;
+            box-shadow: 0 0 0 .2rem #a9481b25;
+        }
+
+        .form-check-input:checked {
+            background-color: #a9481b;
+            border-color: #a9481b;
+        }
+
+        .form-check-input:focus {
+            border-color: #b85e32;
+            box-shadow: 0 0 0 .2rem #a9481b25;
+        }
+
+        .alert-success {
+            --bs-alert-color: #263d59;
+            --bs-alert-bg: #e9eff6;
+            --bs-alert-border-color: #c9d6e5;
+        }
+
+        .footer {
+            background: var(--navy-deep);
+            color: #d6dfea;
+        }
+
+        .footer a {
+            display: block;
+            color: #d6dfea;
+            text-decoration: none;
+            font-size: .9rem;
+            margin-bottom: 5px;
+        }
+
+        .footer a:hover {
+            color: var(--tembaga-muda);
+        }
+
+        @media(max-width:767px) {
+            .hero {
+                min-height: 80vh;
+            }
+            h1, h2, h4, h5, h6 {
+            line-height: 1.3;
+        }
+
+        .section-space {
+                padding: 58px 0;
+            }
+            .about-img {
+                height: 280px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+  </style>
+</head>
+<body style="--bs-body-font-family: Arial, Helvetica, sans-serif" data-bs-spy="scroll" data-bs-target=".navbar" tabindex="0">
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Nur Bengkel</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#montir">Montir</a></li>
+          <li class="nav-item"><a class="nav-link" href="#layanan">Layanan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+
+          <li class="nav-item"><a class="btn btn-bengkel px-3" href="#booking">Pemesanan</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="hero d-flex align-items-center">
+    <div class="container position-relative">
+      <div class="col-lg-7 col-md-9">
+        <h1 class="display-3 fw-bold">Nur Bengkel<br>Motor & Mobil</h1>
+        <p class="lead my-4">Temukan layanan servis dan suku cadang untuk kendaraan motor maupun mobil. Praktis, mudah, dan sesuai kebutuhan kendaraan Anda.</p>
+        <a href="#layanan" class="btn btn-bengkel btn-lg me-2 mb-2">Jelajahi Layanan</a>
+        <a href="#about" class="btn btn-outline-light btn-lg mb-2">Tentang Kami</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about" class="section-space">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-md-6"><img src="img/workshop.svg" class="about-img w-100 rounded-3" alt="Ilustrasi bengkel kendaraan"></div>
+        <div class="col-md-6">
+          <h2 class="fw-bold">Mengenal Lebih Dekat<br>Nur Bengkel</h2>
+          <p class="text-secondary mt-3">Nur Bengkel menyediakan layanan perawatan kendaraan roda dua dan roda empat, mulai dari ganti oli, servis rem, hingga servis rutin.</p>
+          <p class="text-secondary">Melalui website ini, pengunjung dapat melihat layanan, suku cadang, data montir, galeri pekerjaan, serta mengisi formulir pemesanan servis dengan mudah.</p>
+          <div class="row g-3 my-3">
+            <div class="col-6"><div class="info-box"><h6 class="fw-bold">Bengkel Motor & Mobil</h6><small>Melayani servis kendaraan roda dua dan roda empat.</small></div></div>
+            <div class="col-6"><div class="info-box"><h6 class="fw-bold">Harga Transparan</h6><small>Lihat tarif jasa dan harga suku cadang sebelum memesan.</small></div></div>
+          </div>
+          <a class="btn btn-bengkel" href="#layanan">Lihat Layanan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="montir" class="section-space montir-section">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Montir Bengkel Kami</h2>
+        <p class="text-secondary">Kenali montir kami dan pilih sesuai kebutuhan servis kendaraan Anda.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="montir-card h-100">
+            <span class="badge text-bg-light border mb-3">ID Montir: M001</span>
+            <h4 class="fw-bold mb-1">Andi</h4>
+            <p class="text-bengkel fw-semibold mb-2">Spesialis Mesin</p>
+            <p class="text-secondary mb-3">Menangani berbagai pekerjaan servis kendaraan, khususnya pemeriksaan dan perawatan mesin motor maupun mobil.</p>
+            <ul class="list-unstyled small montir-list mb-0">
+              <li><strong>No. HP:</strong> 0813-2222-0001</li>
+              <li><strong>Bidang:</strong> Servis mesin, ganti oli, servis rutin</li>
+              <li><strong>Cocok untuk:</strong> Motor dan mobil</li>
+            </ul>
+            <button type="button" class="btn btn-outline-bengkel mt-3 pilih-montir" data-montir="M001">Pilih Montir</button>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="montir-card h-100">
+            <span class="badge text-bg-light border mb-3">ID Montir: M002</span>
+            <h4 class="fw-bold mb-1">Dewi</h4>
+            <p class="text-bengkel fw-semibold mb-2">Spesialis Kelistrikan</p>
+            <p class="text-secondary mb-3">Fokus pada kelistrikan kendaraan, pemeriksaan komponen pendukung, serta membantu penanganan servis berkala.</p>
+            <ul class="list-unstyled small montir-list mb-0">
+              <li><strong>No. HP:</strong> 0813-2222-0002</li>
+              <li><strong>Bidang:</strong> Sistem kelistrikan, pemeriksaan busi, servis rutin</li>
+              <li><strong>Cocok untuk:</strong> Motor dan mobil</li>
+            </ul>
+            <button type="button" class="btn btn-outline-bengkel mt-3 pilih-montir" data-montir="M002">Pilih Montir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan" class="section-space bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Layanan Bengkel Populer</h2>
+        <p class="text-secondary">Pilih layanan jasa dan suku cadang untuk kebutuhan bengkel motor maupun mobil.</p>
+      </div>
+      <div class="row align-items-center g-3 mb-4">
+        <div class="col-md-6"><span id="jumlahData" class="text-secondary small"></span></div>
+        <div class="col-md-6"><select class="form-select" id="filter" aria-label="Filter kategori"><option value="semua">Semua Kategori</option><option value="Jasa">Jasa Servis</option><option value="Suku Cadang">Suku Cadang</option></select></div>
+      </div>
+      <div class="row g-4" id="daftarLayanan"></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section-space">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Aktivitas Bengkel Kami</h2>
+        <p class="text-secondary">Lihat ilustrasi layanan dan aktivitas bengkel motor & mobil.</p>
+      </div>
+      <div class="row g-4" id="galeri"></div>
+    </div>
+  </section>
+
+  <section id="booking" class="section-space bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Formulir Pemesanan</h2>
+        <p class="text-secondary">Pilih jasa servis atau beli suku cadang. Data kendaraan hanya diperlukan untuk pemesanan servis.</p>
+      </div>
+      <div class="booking-card mx-auto p-4 p-md-5 bg-white rounded-3 shadow-sm">
+        <form id="formPesan" novalidate>
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="pilihan" class="form-label">Pilih Layanan / Suku Cadang *</label>
+              <select id="pilihan" class="form-select" required><option value="">Pilih jasa servis atau suku cadang</option></select>
+              <div class="invalid-feedback">Silakan pilih jasa servis atau suku cadang.</div>
+              <div id="infoPesanan" class="form-text" aria-live="polite">Pilih jasa servis untuk menentukan tanggal dan jam. Pembelian suku cadang tidak memerlukan jadwal.</div>
+            </div>
+            <div class="col-md-6 data-servis">
+              <label for="tanggal" class="form-label">Tanggal Servis *</label>
+              <input type="date" id="tanggal" class="form-control" required><div class="invalid-feedback">Pilih tanggal servis mulai hari ini.</div>
+            </div>
+            <div class="col-md-6 data-servis">
+              <label for="jam" class="form-label">Jam Kedatangan / Servis (WIB) *</label>
+              <input type="time" id="jam" class="form-control" required>
+              <div class="invalid-feedback">Pilih jam servis yang belum lewat.</div>
+              <div class="form-text">Pilih jam kedatangan, misalnya 09:30 atau 14:00. Jadwal menunggu konfirmasi.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="nama" class="form-label">Nama Lengkap *</label>
+              <input type="text" class="form-control" id="nama" placeholder="Nama lengkap" required maxlength="50"><div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="email" class="form-label">Email *</label>
+              <input type="email" class="form-control" id="email" placeholder="nama@email.com" required><div class="invalid-feedback">Masukkan email yang valid.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="telepon" class="form-label">Nomor Telepon *</label>
+              <input type="tel" class="form-control" id="telepon" placeholder="08xxxxxxxxxx" pattern="[0-9]{10,15}" required><div class="invalid-feedback">Nomor telepon harus 10–15 angka.</div>
+            </div>
+            <div class="col-md-6 data-servis d-none">
+              <label for="kendaraan" class="form-label">Jenis Kendaraan *</label>
+              <select id="kendaraan" class="form-select" disabled><option value="">Pilih jenis kendaraan</option><option value="Motor">Motor</option><option value="Mobil">Mobil</option></select><div class="invalid-feedback">Pilih jenis kendaraan.</div>
+            </div>
+            <div class="col-md-6 data-servis d-none">
+              <label for="polisi" class="form-label">Nomor Polisi *</label>
+              <input type="text" id="polisi" class="form-control" placeholder="Contoh: H 1234 AB" maxlength="20" pattern="[A-Za-z]{1,2} *[0-9]{1,4} *[A-Za-z]{1,3}" disabled><div class="invalid-feedback">Masukkan nomor polisi lengkap, contoh H 1234 AB.</div>
+            </div>
+            <div class="col-md-6 data-servis d-none">
+              <label for="montirPilihan" class="form-label">Pilih Montir</label>
+              <select id="montirPilihan" class="form-select" disabled aria-describedby="infoMontir"><option value="otomatis">Ditentukan oleh bengkel</option><option value="M001">Andi - Spesialis Mesin</option><option value="M002">Dewi - Spesialis Kelistrikan</option></select>
+              <div id="infoMontir" class="form-text">Pilihan montir bergantung pada ketersediaan.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="jumlah" class="form-label">Jumlah *</label>
+              <input type="number" class="form-control" id="jumlah" min="1" max="100" value="1" required><div class="invalid-feedback">Masukkan jumlah yang tersedia.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="total" class="form-label">Total Biaya</label>
+              <input class="form-control" id="total" value="Rp 0" readonly>
+              <div class="form-text" id="infoBiaya">Estimasi sesuai item yang dipilih.</div>
+            </div>
+            <div class="col-12">
+              <label for="pesan" class="form-label">Pesan / Keterangan</label>
+              <textarea class="form-control" id="pesan" rows="4" placeholder="Tambahkan catatan jika diperlukan..."></textarea>
+            </div>
+            <div class="col-12">
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="setuju" required><label class="form-check-label" for="setuju">Saya menyetujui data yang dikirimkan.</label><div class="invalid-feedback">Persetujuan diperlukan.</div></div>
+            </div>
+            <div class="col-12"><button type="submit" class="btn btn-bengkel w-100 py-2">Kirim Pemesanan</button></div>
+          </div>
+        </form>
+        <div id="hasil" class="alert alert-success mt-4 d-none" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="footer pt-5 pb-3">
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        <div class="col-md-5"><h5 class="fw-bold">Nur Bengkel</h5><p class="small">Layanan perawatan dan pemesanan servis kendaraan motor dan mobil.</p></div>
+        <div class="col-md-3"><h6 class="fw-bold text-white">Menu</h6><a href="#home">Home</a><a href="#about">About</a><a href="#montir">Montir</a><a href="#layanan">Layanan</a><a href="#booking">Pemesanan</a></div>
+        <div class="col-md-4">
+          <h6 class="fw-bold text-white">Contact</h6>
+          <p class="small mb-1">WhatsApp: Andika</p>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">081234567890</a>
+        </div>
+      </div>
+      <hr class="border-light opacity-25"><p class="text-center small mb-0">&copy; 2026 Nur Bengkel.</p>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="judulModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="judulModal"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+        <div class="modal-body"><p id="deskripsiModal"></p><p id="hargaModal" class="text-bengkel fw-semibold mb-0"></p><p id="stokModal" class="small text-secondary mb-0"></p></div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button><button type="button" class="btn btn-bengkel" id="pesanModal">Pesan Sekarang</button></div>
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
